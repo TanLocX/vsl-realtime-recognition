@@ -1,0 +1,51 @@
+\begin{titlepage}
+    \thispagestyle{empty}
+    \singlespacing
+    \setlength{\parskip}{0pt}
+
+    % Khung viền đơn theo đúng mẫu bìa phụ đã ký của Khoa CN&KT (ĐHĐT)
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.2pt]
+            ([xshift=1.6cm, yshift=-1.0cm]current page.north west)
+            rectangle
+            ([xshift=-1.0cm, yshift=1.0cm]current page.south east);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.4cm}
+    {\fontsize{13.5}{18}\selectfont BỘ GIÁO DỤC VÀ ĐÀO TẠO\par}
+    {\fontsize{14}{18.5}\selectfont\bfseries TRƯỜNG ĐẠI HỌC ĐỒNG THÁP\par}
+    {\fontsize{14}{18.5}\selectfont\bfseries KHOA CÔNG NGHỆ VÀ KỸ THUẬT\par}
+    \vspace{-2pt}
+    \rule{3.6cm}{0.8pt}\par
+
+    \vspace{1.8cm}
+    {\fontsize{16}{21}\selectfont\bfseries KHÓA LUẬN TỐT NGHIỆP\par}
+    {\fontsize{14}{19}\selectfont\bfseries NĂM HỌC \NamHoc\par}
+
+    \vspace{1.6cm}
+    {\fontsize{18}{25}\selectfont\bfseries \TenDeTai\par}
+
+    \vspace{2.2cm}
+    \noindent
+    \begin{minipage}[t]{0.47\textwidth}
+        \centering
+        {\fontsize{13.5}{18}\selectfont Giảng viên hướng dẫn\par}
+        \vspace{2.6cm}
+        {\fontsize{13.5}{18}\selectfont \GVHD\par}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+        \centering
+        {\fontsize{13.5}{18}\selectfont Chủ nhiệm đề tài\par}
+        \vspace{2.6cm}
+        {\fontsize{13.5}{18}\selectfont \HoTenSVThuong\par}
+    \end{minipage}
+
+    \vspace{2.0cm}
+    {\fontsize{13.5}{18}\selectfont Xác nhận của Chủ tịch hội đồng\par}
+
+    \vfill
+    {\fontsize{13.5}{18}\selectfont ĐỒNG THÁP, Tháng~\ThangNop{} - \NamNop\par}
+    \vspace*{0.5cm}
+\end{titlepage}

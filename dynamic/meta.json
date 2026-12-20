@@ -1,0 +1,32 @@
+{
+  "labels": [
+    "cam_on",
+    "can_khong",
+    "cha",
+    "co",
+    "diec",
+    "gia_dinh",
+    "giup_do",
+    "hieu",
+    "khong_hieu",
+    "me_ma",
+    "muon",
+    "no_gesture",
+    "thich",
+    "toi",
+    "xin_chao",
+    "xin_loi"
+  ],
+  "seq_len": 45,
+  "feature_dim": 146,
+  "raw_feature_dim": 152,
+  "head_model": "head_model.keras",
+  "head_label": "khong",
+  "head_feature_dim": 12,
+  "negatable_labels": [
+    "muon"
+  ],
+  "require_shake_labels": [
+    "khong_hieu"
+  ]
+}

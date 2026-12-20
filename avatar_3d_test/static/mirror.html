@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cửa sổ 2 — Nhân vật 3D bắt chước thời gian thực (KLTN 1.1)</title>
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --glass: rgba(12, 18, 32, 0.78);
+      --border: rgba(138, 168, 224, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.5);
+      --text: #eef3ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.14), transparent 56%),
+        linear-gradient(180deg, #0d1629 0%, var(--bg-deep) 100%);
+    }
+    #canvas-host {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+    }
+    .hud-top-left, .hud-top-right, .hud-bottom-left {
+      position: fixed; z-index: 10; display: flex; flex-direction: column; gap: 8px;
+    }
+    .hud-top-left { top: 12px; left: 12px; }
+    .hud-top-right { top: 12px; right: 12px; align-items: flex-end; }
+    .hud-bottom-left { bottom: 12px; left: 12px; flex-direction: row; gap: 6px; }
+
+    .pill-bar {
+      display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      padding: 4px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+      background: var(--glass); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+    }
+    .status-pill.live .status-dot { background: var(--ok); box-shadow: 0 0 9px var(--ok); }
+    .status-pill.live { border-color: rgba(52, 211, 153, 0.45); }
+    .status-pill.err .status-dot { background: var(--err); box-shadow: 0 0 9px var(--err); }
+
+    .hud-btn {
+      appearance: none; border: 0; border-radius: 999px;
+      padding: 5px 10px; font-size: 11px; font-weight: 600;
+      color: var(--muted); background: transparent; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .hud-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+    .hud-btn.active { color: #05111e; background: var(--accent); }
+    .hud-btn.mirror-on { color: #052e22; background: var(--ok); }
+
+    .det-strip {
+      display: inline-flex; gap: 5px;
+      padding: 4px 8px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .det-dot {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 600; color: var(--muted);
+    }
+    .det-dot::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .det-dot.on { color: #d1fae5; }
+    .det-dot.on::before { background: var(--ok); box-shadow: 0 0 7px var(--ok); }
+
+    .recog-card {
+      position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%);
+      width: min(92vw, 490px); padding: 11px 15px; border-radius: 14px;
+      background: rgba(10, 15, 28, 0.84); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); z-index: 12;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+    .recog-card.is-active { border-color: rgba(52, 211, 153, 0.65); }
+    .recog-main-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    }
+    .recog-label {
+      font-size: 20px; font-weight: 800; letter-spacing: 0.2px; color: var(--muted);
+    }
+    .recog-card.is-active .recog-label { color: var(--ok); }
+    .recog-card.is-track .recog-label { color: var(--warn); }
+    .recog-conf {
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+    }
+    .conf-track {
+      height: 4px; margin: 7px 0 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11); overflow: hidden;
+    }
+    .conf-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.08s linear;
+    }
+    .branch-row {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 11px; color: var(--muted);
+      font-family: ui-monospace, "Cascadia Code", monospace;
+    }
+    .shake-badge {
+      padding: 1px 7px; border-radius: 999px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.08); color: var(--muted);
+    }
+    .shake-badge.on {
+      background: rgba(251, 113, 133, 0.24); color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.55);
+    }
+    .history-row {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center;
+      margin-top: 7px; min-height: 20px;
+    }
+    .hist-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .hist-empty { font-size: 11px; color: rgba(148, 163, 184, 0.7); }
+
+    .loader {
+      position: fixed; inset: 0; z-index: 30;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(7, 11, 20, 0.9); color: var(--muted); font-size: 13px;
+    }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.3/lib/three-vrm.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div class="hud-top-left">
+    <div id="conn-pill" class="status-pill">
+      <span class="status-dot"></span>
+      <span id="conn-text">Đang kết nối KLTN 1.1...</span>
+    </div>
+    <div class="pill-bar">
+      <button id="mode-vrm" class="hud-btn active">Nhân vật 3D</button>
+      <button id="mode-skel" class="hud-btn">Khung xương 3D</button>
+      <button id="mode-both" class="hud-btn">Cả hai</button>
+      <button id="btn-mirror" class="hud-btn mirror-on" title="Chuyển giữa soi gương và khớp giải phẫu 1:1">Soi gương</button>
+    </div>
+  </div>
+
+  <div class="hud-top-right">
+    <div class="det-strip">
+      <span id="det-pose" class="det-dot">Pose</span>
+      <span id="det-lhand" class="det-dot">Tay trái</span>
+      <span id="det-rhand" class="det-dot">Tay phải</span>
+      <span id="det-face" class="det-dot">Mặt</span>
+    </div>
+    <div class="pill-bar">
+      <label class="hud-btn" style="cursor:pointer">
+        Nạp .VRM
+        <input id="vrm-file-input" type="file" accept=".vrm,.glb" hidden />
+      </label>
+    </div>
+  </div>
+
+  <div id="recog-card" class="recog-card">
+    <div class="recog-main-row">
+      <span id="recog-label" class="recog-label">Chờ cử chỉ...</span>
+      <span id="recog-conf" class="recog-conf">0.00</span>
+    </div>
+    <div class="conf-track"><div id="conf-fill" class="conf-fill"></div></div>
+    <div class="branch-row">
+      <span id="branch-hand">Nhánh tay: IDLE (0.00)</span>
+      <span id="branch-shake" class="shake-badge">Lắc đầu: không (0.00)</span>
+    </div>
+    <div id="history-row" class="history-row">
+      <span class="hist-empty">Lịch sử câu sẽ hiện ở đây...</span>
+    </div>
+  </div>
+
+  <div class="hud-bottom-left">
+    <div class="pill-bar">
+      <button class="hud-btn active" data-cam="upper">Thân trên</button>
+      <button class="hud-btn" data-cam="right_hand">Cận tay</button>
+      <button class="hud-btn" data-cam="angle">Góc 3/4</button>
+      <button class="hud-btn" data-cam="face">Cận mặt</button>
+    </div>
+  </div>
+
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <div id="loader-text">Đang nạp mô hình 3D Seed-san.vrm...</div>
+  </div>
+
+  <script type="module" src="/static/mirror.js"></script>
+</body>
+</html>

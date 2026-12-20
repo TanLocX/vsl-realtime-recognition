@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSL 3D Avatar Lab — Sandbox thử nghiệm Ngôn ngữ Ký hiệu 3D</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.3/lib/three-vrm.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left 62%: Full-height 3D Canvas Viewport -->
+    <section class="viewport-pane">
+      <div id="canvas-host" class="canvas-host"></div>
+
+      <!-- Top HUD -->
+      <div class="hud-top">
+        <div class="brand-card">
+          <div class="brand-dot"></div>
+          <div>
+            <div class="brand-title">VSL 3D Avatar Lab</div>
+            <div class="brand-sub">Pipeline kiểu vivo CCL24 · Sandbox độc lập cho KLTN 1.1</div>
+          </div>
+        </div>
+
+        <div class="hud-right-badges">
+          <span id="state-pill" class="state-pill state-idle">IDLE</span>
+          <span id="fps-badge" class="mono-pill">-- FPS</span>
+        </div>
+      </div>
+
+      <!-- Current Signing Banner -->
+      <div id="active-banner" class="active-banner hidden">
+        <div class="active-gloss-row">
+          <span id="active-gloss-vi" class="active-gloss-vi">Xin chào</span>
+          <span id="active-gloss-id" class="active-gloss-code">xin_chao</span>
+        </div>
+        <div id="active-nmm-row" class="active-nmm-row"></div>
+        <div class="active-progress-track">
+          <div id="active-progress-bar" class="active-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="viewport-loader" class="viewport-loader">
+        <div class="spinner"></div>
+        <div id="loader-text">Đang tải mô hình 3D Seed-san.vrm (CC0)...</div>
+      </div>
+
+      <!-- Webcam PiP overlay when live -->
+      <div id="webcam-pip" class="webcam-pip hidden">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <div class="pip-label">Webcam</div>
+      </div>
+
+      <!-- Bottom Camera & View Controls -->
+      <div class="hud-bottom">
+        <div class="pill-group" title="Góc máy camera">
+          <button class="hud-btn active" data-cam="upper">Thân trên</button>
+          <button class="hud-btn" data-cam="right_hand">Cận tay phải</button>
+          <button class="hud-btn" data-cam="angle">Góc 3/4</button>
+          <button class="hud-btn" data-cam="face">Cận mặt NMM</button>
+        </div>
+        <div class="pill-group">
+          <button id="btn-toggle-vrm" class="hud-btn active">VRM 3D</button>
+          <button id="btn-toggle-skel" class="hud-btn">Khung xương Debug</button>
+          <label class="hud-btn upload-vrm-btn">
+            Nạp .VRM
+            <input id="vrm-file-input" type="file" accept=".vrm,.glb" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 38%: 4-Tab Studio Control Panel -->
+    <aside class="control-pane">
+      <nav class="tab-bar">
+        <button class="tab-btn active" data-tab="translate">1. Dịch Text → 3D</button>
+        <button class="tab-btn" data-tab="library">2. Kho Động Tác</button>
+        <button class="tab-btn" data-tab="capture">3. Video / Webcam</button>
+        <button class="tab-btn" data-tab="inspector">4. Khớp &amp; NMM</button>
+      </nav>
+
+      <!-- TAB 1: Text -> VSL Gloss -> 3D (vivo Pipeline) -->
+      <div id="tab-translate" class="tab-content active">
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Văn bản tiếng Việt → Chuỗi Gloss → Avatar 3D</h3>
+            <span class="mini-tag">vivo CCL24 Style</span>
+          </div>
+
+          <textarea id="vi-input" rows="3" placeholder="Nhập câu tiếng Việt để Avatar diễn ngôn ngữ ký hiệu...">Xin chào, tôi là người khiếm thính</textarea>
+
+          <div class="chip-grid" aria-label="Câu mẫu thử nhanh">
+            <button class="sample-chip" data-text="Xin chào, tôi là người khiếm thính">Xin chào, tôi là người khiếm thính</button>
+            <button class="sample-chip" data-text="Tôi không muốn">Tôi không muốn</button>
+            <button class="sample-chip" data-text="Bạn cần giúp đỡ không?">Bạn cần giúp đỡ không?</button>
+            <button class="sample-chip" data-text="Cảm ơn gia đình">Cảm ơn gia đình</button>
+            <button class="sample-chip" data-text="Tôi không hiểu">Tôi không hiểu</button>
+            <button class="sample-chip" data-text="Tên tôi là An">Tên tôi là An</button>
+          </div>
+
+          <div class="row-between">
+            <div class="segmented" id="mode-switch">
+              <button class="seg-btn active" data-mode="vsl">NNKH tự nhiên (VSL)</button>
+              <button class="seg-btn" data-mode="signed_vi">Trật tự tiếng Việt</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-translate-play" class="btn-primary">▶ Dịch &amp; Diễn 3D</button>
+            <button id="btn-pause" class="btn-secondary">⏸ Tạm dừng</button>
+            <button id="btn-replay" class="btn-secondary">↻ Diễn lại</button>
+          </div>
+
+          <div class="slider-grid">
+            <label class="slider-control">
+              <span>Tốc độ diễn: <strong id="speed-val">1.00x</strong></span>
+              <input id="speed-slider" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+            </label>
+            <label class="slider-control">
+              <span>SLERP Blend giữa 2 từ: <strong id="blend-val">0.24s</strong></span>
+              <input id="blend-slider" type="range" min="0.0" max="0.5" step="0.02" value="0.24" />
+            </label>
+          </div>
+          <p class="hint-text">Thử kéo <strong>SLERP Blend</strong> về <code>0.00s</code> để thấy cảnh tay bị giật khi nối 2 động tác, rồi kéo lên <code>0.24s–0.36s</code> để xem nội suy Quaternion mượt như vivo CCL24.</p>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Timeline Gloss &amp; NMM</h3>
+            <span id="timeline-count" class="mini-tag">0 từ</span>
+          </div>
+          <div id="gloss-timeline" class="gloss-timeline">
+            <div class="empty-msg">Bấm “Dịch &amp; Diễn 3D” để xem chuỗi Gloss và thẻ nét mặt NMM.</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Luật chuyển đổi cú pháp VSL đã áp dụng</h3>
+          </div>
+          <ul id="rules-log" class="rules-log">
+            <li class="muted">Chưa có bản dịch nào.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 2: Motion Clip Library -->
+      <div id="tab-library" class="tab-content">
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Kho động tác 3D (<span id="lib-total">0</span> clip)</h3>
+            <label class="checkbox-inline">
+              <input id="lib-loop-check" type="checkbox" checked />
+              Lặp lại
+            </label>
+          </div>
+
+          <input id="lib-search" type="text" class="text-input" placeholder="Tìm nhanh: xin_chao, khong_muon, chu_a, so_5..." />
+
+          <div class="filter-pills" id="lib-filters">
+            <button class="filter-pill active" data-cat="all">Tất cả</button>
+            <button class="filter-pill" data-cat="words">Từ KLTN 1.1</button>
+            <button class="filter-pill" data-cat="numbers">Số 1–9</button>
+            <button class="filter-pill" data-cat="alphabet">29 Chữ QIPEDC</button>
+            <button class="filter-pill" data-cat="custom">Tùy chỉnh</button>
+          </div>
+
+          <div id="lib-info" class="clip-info-box muted">
+            Chọn bất kỳ thẻ động tác nào để phát thử trực tiếp trên Avatar 3D.
+          </div>
+
+          <div id="lib-grid" class="lib-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Video / Webcam -> 3D Lab -->
+      <div id="tab-capture" class="tab-content">
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Webcam Live Mirror → 3D (MediaPipe Holistic)</h3>
+            <span class="mini-tag">Real-time WS</span>
+          </div>
+          <p class="hint-text">Chụp webcam qua trình duyệt (~14 FPS) → gửi backend trích xuất Pose + Hands + FaceMesh → lái trực tiếp xương VRM 1.0.</p>
+          <div class="action-row">
+            <button id="btn-webcam-start" class="btn-primary">📷 Bắt đầu Webcam</button>
+            <button id="btn-webcam-stop" class="btn-secondary" disabled>■ Dừng</button>
+            <label class="checkbox-inline">
+              <input id="webcam-mirror" type="checkbox" checked />
+              Lật gương
+            </label>
+          </div>
+          <div class="det-row">
+            <span id="det-pose" class="det-badge">Pose</span>
+            <span id="det-lhand" class="det-badge">Tay trái</span>
+            <span id="det-rhand" class="det-badge">Tay phải</span>
+            <span id="det-face" class="det-badge">Mặt/NMM</span>
+          </div>
+          <canvas id="webcam-canvas" width="320" height="240" hidden></canvas>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Trích xuất từ Video MP4/WebM → Clip 3D</h3>
+            <span class="mini-tag">Holistic Batch</span>
+          </div>
+          <p class="hint-text">Tải một video ngắn (1–8 giây, rõ thân trên &amp; tay) để tự động retarget thành file JSON và xem thử ngay trên Avatar.</p>
+
+          <form id="video-extract-form" class="form-stack">
+            <label class="field-label">
+              Chọn video (.mp4 / .webm)
+              <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/*" required />
+            </label>
+            <div class="two-col">
+              <label class="field-label">
+                Mã Gloss (không dấu)
+                <input id="video-gloss-input" type="text" class="text-input" placeholder="vd: hoc_tap" value="video_thu_nghiem" />
+              </label>
+              <label class="field-label">
+                Tên tiếng Việt
+                <input id="video-vi-input" type="text" class="text-input" placeholder="vd: Học tập" value="Video thử nghiệm" />
+              </label>
+            </div>
+            <label class="checkbox-inline">
+              <input id="video-save-check" type="checkbox" checked />
+              Lưu vào thư mục <code>motion_clips/custom/</code>
+            </label>
+            <button id="btn-extract-video" type="submit" class="btn-primary">⚡ Trích xuất &amp; Xem 3D</button>
+          </form>
+
+          <div id="video-extract-status" class="clip-info-box muted">Chưa có video nào được trích xuất.</div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Bone & NMM Inspector -->
+      <div id="tab-inspector" class="tab-content">
+        <div class="panel-card">
+          <div class="section-header">
+            <h3>Tinh chỉnh Khớp 3D &amp; Biểu cảm (VRM 1.0)</h3>
+            <span class="mini-tag">Inspector</span>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-pose-rest" class="btn-secondary">Rest Pose</button>
+            <button id="btn-pose-tpose" class="btn-secondary">T-Pose (0,0,0)</button>
+            <button id="btn-copy-pose" class="btn-secondary">Copy JSON</button>
+          </div>
+
+          <div id="inspector-sliders" class="inspector-groups"></div>
+
+          <div class="divider"></div>
+          <h4>Lưu dáng hiện tại thành Gloss tùy chỉnh</h4>
+          <div class="two-col">
+            <input id="save-pose-gloss" type="text" class="text-input" placeholder="Mã gloss (vd: ok_test)" />
+            <input id="save-pose-vi" type="text" class="text-input" placeholder="Tên hiển thị (vd: OK thử)" />
+          </div>
+          <button id="btn-save-pose" class="btn-primary full-width">💾 Lưu thành Clip tùy chỉnh</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

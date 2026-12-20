@@ -1,0 +1,56 @@
+\begin{titlepage}
+    \thispagestyle{empty}
+    \singlespacing
+    \setlength{\parskip}{0pt}
+
+    % Khung viền đôi theo đúng mẫu bìa chính Khoa Công nghệ và Kỹ thuật (ĐHĐT)
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.6pt]
+            ([xshift=1.6cm, yshift=-1.0cm]current page.north west)
+            rectangle
+            ([xshift=-1.0cm, yshift=1.0cm]current page.south east);
+        \draw[line width=0.6pt]
+            ([xshift=1.71cm, yshift=-1.11cm]current page.north west)
+            rectangle
+            ([xshift=-1.11cm, yshift=1.11cm]current page.south east);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.4cm}
+    {\fontsize{13.5}{18}\selectfont BỘ GIÁO DỤC VÀ ĐÀO TẠO\par}
+    {\fontsize{14}{18.5}\selectfont\bfseries TRƯỜNG ĐẠI HỌC ĐỒNG THÁP\par}
+    {\fontsize{14}{18.5}\selectfont\bfseries KHOA CÔNG NGHỆ VÀ KỸ THUẬT\par}
+    \vspace{-2pt}
+    \rule{3.6cm}{0.8pt}\par
+
+    \vspace{1.0cm}
+    \IfFileExists{logokonen.png}{%
+        \includegraphics[width=2.8cm]{logokonen.png}\par
+    }{%
+        \begin{tikzpicture}
+            \draw[dashed, gray] (0,0) circle (1.35cm);
+            \node[align=center, text=gray, font=\footnotesize] at (0,0) {Logo ĐH Đồng Tháp\\(\texttt{logokonen.png})};
+        \end{tikzpicture}\par
+    }
+
+    \vspace{1.1cm}
+    {\fontsize{13.5}{18}\selectfont \MSSV{} -- \HoTenSV\par}
+    {\fontsize{13.5}{18}\selectfont \LopSV\par}
+
+    \vspace{1.4cm}
+    {\fontsize{16}{21}\selectfont\bfseries KHÓA LUẬN TỐT NGHIỆP\par}
+    {\fontsize{14}{19}\selectfont\bfseries NĂM HỌC \NamHoc\par}
+
+    \vspace{1.6cm}
+    {\fontsize{18}{25}\selectfont\bfseries \TenDeTai\par}
+
+    \vspace{3.8cm}
+    {\fontsize{13.5}{19}\selectfont Chuyên ngành: \ChuyenNganh\par}
+    {\fontsize{13.5}{19}\selectfont Ngành: \Nganh\par}
+    \vspace{4pt}
+    {\fontsize{13.5}{19}\selectfont Giảng viên hướng dẫn: \GVHD\par}
+
+    \vfill
+    {\fontsize{13.5}{18}\selectfont\bfseries Đồng Tháp, \ThangNop{} -- \NamNop\par}
+    \vspace*{0.5cm}
+\end{titlepage}

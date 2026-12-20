@@ -1,0 +1,1306 @@
+{
+  "gloss": "giup_do",
+  "display_vi": "Giúp đỡ",
+  "category": "words",
+  "source": "procedural_vrm1",
+  "fps": 30,
+  "duration": 1.25,
+  "nmm": [],
+  "description_vi": "Lòng bàn tay trái đỡ nắm tay phải nâng cùng lên phía trước.",
+  "frames": [
+    {
+      "t": 0.0,
+      "bones": {
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "chest": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          0.009501,
+          0.354965,
+          0.407036,
+          0.841565
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.644218,
+          0.0,
+          0.764842
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          0.03398,
+          -0.344356,
+          -0.424172,
+          0.836865
+        ],
+        "leftLowerArm": [
+          0.0,
+          -0.605186,
+          0.0,
+          0.796084
+        ],
+        "leftHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightThumbMetacarpal": [
+          -0.018126,
+          0.021886,
+          -0.006393,
+          0.999576
+        ],
+        "rightThumbProximal": [
+          -0.01377,
+          0.006958,
+          -0.003096,
+          0.999876
+        ],
+        "rightThumbDistal": [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "rightIndexProximal": [
+          0.0,
+          0.0,
+          0.597195,
+          0.802096
+        ],
+        "rightIndexIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightIndexDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "rightMiddleProximal": [
+          0.0,
+          0.0,
+          0.613117,
+          0.789992
+        ],
+        "rightMiddleIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightMiddleDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightRingProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightRingIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightRingDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightLittleProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightLittleIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightLittleDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "leftThumbMetacarpal": [
+          0.022283,
+          0.027657,
+          -0.006877,
+          0.999345
+        ],
+        "leftThumbProximal": [
+          0.021943,
+          0.011303,
+          -0.004552,
+          0.999685
+        ],
+        "leftThumbDistal": [
+          0.014999,
+          0.004999,
+          7.5e-05,
+          0.999875
+        ],
+        "leftIndexProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftMiddleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftRingProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftLittleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ]
+      },
+      "expressions": {}
+    },
+    {
+      "t": 0.36,
+      "bones": {
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "chest": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          0.003455,
+          0.461657,
+          0.306387,
+          0.832459
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.699716,
+          0.0,
+          0.714421
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          0.050579,
+          -0.44899,
+          -0.35536,
+          0.818272
+        ],
+        "leftLowerArm": [
+          0.0,
+          -0.663135,
+          0.0,
+          0.748499
+        ],
+        "leftHand": [
+          -0.07493,
+          0.0,
+          0.0,
+          0.997189
+        ],
+        "rightThumbMetacarpal": [
+          -0.018126,
+          0.021886,
+          -0.006393,
+          0.999576
+        ],
+        "rightThumbProximal": [
+          -0.01377,
+          0.006958,
+          -0.003096,
+          0.999876
+        ],
+        "rightThumbDistal": [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "rightIndexProximal": [
+          0.0,
+          0.0,
+          0.597195,
+          0.802096
+        ],
+        "rightIndexIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightIndexDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "rightMiddleProximal": [
+          0.0,
+          0.0,
+          0.613117,
+          0.789992
+        ],
+        "rightMiddleIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightMiddleDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightRingProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightRingIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightRingDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightLittleProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightLittleIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightLittleDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "leftThumbMetacarpal": [
+          0.022283,
+          0.027657,
+          -0.006877,
+          0.999345
+        ],
+        "leftThumbProximal": [
+          0.021943,
+          0.011303,
+          -0.004552,
+          0.999685
+        ],
+        "leftThumbDistal": [
+          0.014999,
+          0.004999,
+          7.5e-05,
+          0.999875
+        ],
+        "leftIndexProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftMiddleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftRingProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftLittleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ]
+      },
+      "expressions": {}
+    },
+    {
+      "t": 0.78,
+      "bones": {
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "chest": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          -0.183146,
+          0.489875,
+          0.143231,
+          0.840217
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.651834,
+          0.0,
+          0.758362
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          -0.129935,
+          -0.489343,
+          -0.196442,
+          0.839685
+        ],
+        "leftLowerArm": [
+          0.0,
+          -0.613117,
+          0.0,
+          0.789992
+        ],
+        "leftHand": [
+          -0.07493,
+          0.0,
+          0.0,
+          0.997189
+        ],
+        "rightThumbMetacarpal": [
+          -0.018126,
+          0.021886,
+          -0.006393,
+          0.999576
+        ],
+        "rightThumbProximal": [
+          -0.01377,
+          0.006958,
+          -0.003096,
+          0.999876
+        ],
+        "rightThumbDistal": [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "rightIndexProximal": [
+          0.0,
+          0.0,
+          0.597195,
+          0.802096
+        ],
+        "rightIndexIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightIndexDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "rightMiddleProximal": [
+          0.0,
+          0.0,
+          0.613117,
+          0.789992
+        ],
+        "rightMiddleIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightMiddleDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightRingProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightRingIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightRingDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightLittleProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightLittleIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightLittleDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "leftThumbMetacarpal": [
+          0.022283,
+          0.027657,
+          -0.006877,
+          0.999345
+        ],
+        "leftThumbProximal": [
+          0.021943,
+          0.011303,
+          -0.004552,
+          0.999685
+        ],
+        "leftThumbDistal": [
+          0.014999,
+          0.004999,
+          7.5e-05,
+          0.999875
+        ],
+        "leftIndexProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftMiddleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftRingProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftLittleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ]
+      },
+      "expressions": {
+        "happy": 0.25
+      }
+    },
+    {
+      "t": 1.05,
+      "bones": {
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "chest": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          -0.152649,
+          0.481087,
+          0.179164,
+          0.844484
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.644218,
+          0.0,
+          0.764842
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          -0.103931,
+          -0.479063,
+          -0.229696,
+          0.840796
+        ],
+        "leftLowerArm": [
+          0.0,
+          -0.605186,
+          0.0,
+          0.796084
+        ],
+        "leftHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightThumbMetacarpal": [
+          -0.018126,
+          0.021886,
+          -0.006393,
+          0.999576
+        ],
+        "rightThumbProximal": [
+          -0.01377,
+          0.006958,
+          -0.003096,
+          0.999876
+        ],
+        "rightThumbDistal": [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "rightIndexProximal": [
+          0.0,
+          0.0,
+          0.597195,
+          0.802096
+        ],
+        "rightIndexIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightIndexDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "rightMiddleProximal": [
+          0.0,
+          0.0,
+          0.613117,
+          0.789992
+        ],
+        "rightMiddleIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightMiddleDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightRingProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightRingIntermediate": [
+          0.0,
+          0.0,
+          0.663135,
+          0.748499
+        ],
+        "rightRingDistal": [
+          0.0,
+          0.0,
+          0.457338,
+          0.889293
+        ],
+        "rightLittleProximal": [
+          0.0,
+          0.0,
+          0.620986,
+          0.783822
+        ],
+        "rightLittleIntermediate": [
+          0.0,
+          0.0,
+          0.651834,
+          0.758362
+        ],
+        "rightLittleDistal": [
+          0.0,
+          0.0,
+          0.443948,
+          0.896052
+        ],
+        "leftThumbMetacarpal": [
+          0.022283,
+          0.027657,
+          -0.006877,
+          0.999345
+        ],
+        "leftThumbProximal": [
+          0.021943,
+          0.011303,
+          -0.004552,
+          0.999685
+        ],
+        "leftThumbDistal": [
+          0.014999,
+          0.004999,
+          7.5e-05,
+          0.999875
+        ],
+        "leftIndexProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftIndexDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftMiddleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftMiddleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftRingProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftRingDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ],
+        "leftLittleProximal": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleIntermediate": [
+          0.0,
+          0.0,
+          -0.01,
+          0.99995
+        ],
+        "leftLittleDistal": [
+          0.0,
+          0.0,
+          -0.005,
+          0.999988
+        ]
+      },
+      "expressions": {
+        "happy": 0.2
+      }
+    },
+    {
+      "t": 1.25,
+      "bones": {
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "chest": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          -0.011374,
+          0.239323,
+          0.492016,
+          0.836968
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.412321,
+          0.0,
+          0.911039
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          -0.011374,
+          -0.239323,
+          -0.492016,
+          0.836968
+        ],
+        "leftLowerArm": [
+          0.0,
+          -0.412321,
+          0.0,
+          0.911039
+        ],
+        "leftHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightThumbMetacarpal": [
+          0.039768,
+          -0.049981,
+          0.011469,
+          0.997892
+        ],
+        "rightThumbProximal": [
+          0.032868,
+          -0.017027,
+          0.006641,
+          0.999293
+        ],
+        "rightThumbDistal": [
+          0.029994,
+          -0.009995,
+          -0.0003,
+          0.9995
+        ],
+        "rightIndexProximal": [
+          0.0,
+          0.0,
+          0.089879,
+          0.995953
+        ],
+        "rightIndexIntermediate": [
+          0.0,
+          0.0,
+          0.109778,
+          0.993956
+        ],
+        "rightIndexDistal": [
+          0.0,
+          0.0,
+          0.079915,
+          0.996802
+        ],
+        "rightMiddleProximal": [
+          0.0,
+          0.0,
+          0.119712,
+          0.992809
+        ],
+        "rightMiddleIntermediate": [
+          0.0,
+          0.0,
+          0.139543,
+          0.990216
+        ],
+        "rightMiddleDistal": [
+          0.0,
+          0.0,
+          0.089879,
+          0.995953
+        ],
+        "rightRingProximal": [
+          0.0,
+          0.0,
+          0.149438,
+          0.988771
+        ],
+        "rightRingIntermediate": [
+          0.0,
+          0.0,
+          0.169182,
+          0.985585
+        ],
+        "rightRingDistal": [
+          0.0,
+          0.0,
+          0.099833,
+          0.995004
+        ],
+        "rightLittleProximal": [
+          0.0,
+          0.0,
+          0.169182,
+          0.985585
+        ],
+        "rightLittleIntermediate": [
+          0.0,
+          0.0,
+          0.188859,
+          0.982004
+        ],
+        "rightLittleDistal": [
+          0.0,
+          0.0,
+          0.109778,
+          0.993956
+        ],
+        "leftThumbMetacarpal": [
+          0.039768,
+          0.049981,
+          -0.011469,
+          0.997892
+        ],
+        "leftThumbProximal": [
+          0.032868,
+          0.017027,
+          -0.006641,
+          0.999293
+        ],
+        "leftThumbDistal": [
+          0.029994,
+          0.009995,
+          0.0003,
+          0.9995
+        ],
+        "leftIndexProximal": [
+          0.0,
+          0.0,
+          -0.089879,
+          0.995953
+        ],
+        "leftIndexIntermediate": [
+          0.0,
+          0.0,
+          -0.109778,
+          0.993956
+        ],
+        "leftIndexDistal": [
+          0.0,
+          0.0,
+          -0.079915,
+          0.996802
+        ],
+        "leftMiddleProximal": [
+          0.0,
+          0.0,
+          -0.119712,
+          0.992809
+        ],
+        "leftMiddleIntermediate": [
+          0.0,
+          0.0,
+          -0.139543,
+          0.990216
+        ],
+        "leftMiddleDistal": [
+          0.0,
+          0.0,
+          -0.089879,
+          0.995953
+        ],
+        "leftRingProximal": [
+          0.0,
+          0.0,
+          -0.149438,
+          0.988771
+        ],
+        "leftRingIntermediate": [
+          0.0,
+          0.0,
+          -0.169182,
+          0.985585
+        ],
+        "leftRingDistal": [
+          0.0,
+          0.0,
+          -0.099833,
+          0.995004
+        ],
+        "leftLittleProximal": [
+          0.0,
+          0.0,
+          -0.169182,
+          0.985585
+        ],
+        "leftLittleIntermediate": [
+          0.0,
+          0.0,
+          -0.188859,
+          0.982004
+        ],
+        "leftLittleDistal": [
+          0.0,
+          0.0,
+          -0.109778,
+          0.993956
+        ]
+      },
+      "expressions": {}
+    }
+  ]
+}

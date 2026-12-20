@@ -1,0 +1,54 @@
+\clearpage
+\phantomsection
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{Mở đầu}
+
+\section*{1. Lý do chọn đề tài}
+\addcontentsline{toc}{section}{1. Lý do chọn đề tài}
+Trong giao tiếp hằng ngày, người khiếm thính sử dụng ngôn ngữ ký hiệu làm phương tiện biểu đạt chính, trong khi phần lớn người nghe không được đào tạo để đọc hiểu loại ngôn ngữ này. Tại Việt Nam, rào cản giao tiếp giữa hai nhóm cộng đồng vẫn còn đáng kể, đặc biệt trong các bối cảnh thiết yếu như y tế, mua sắm, hỏi đường hay thủ tục hành chính.
+
+Cùng với sự phát triển của Thị giác máy tính và Trí tuệ nhân tạo~(AI), bài toán Nhận diện ngôn ngữ ký hiệu~(Sign Language Recognition --- SLR) đã đạt được nhiều tiến bộ. Tuy nhiên, phần lớn công trình và bộ dữ liệu công khai hiện nay tập trung vào ngôn ngữ ký hiệu Mỹ hoặc Trung Quốc; đối với Ngôn ngữ ký hiệu Việt Nam~(Vietnamese Sign Language --- VSL), dữ liệu mẫu còn hạn chế, thiếu đồng nhất giữa các vùng miền, đồng thời vừa bao gồm các ký hiệu \textit{tĩnh} phụ thuộc hình dáng bàn tay vừa bao gồm các ký hiệu \textit{động} gắn với quỹ đạo cánh tay, vị trí tương đối so với đầu, vai và yếu tố phi thủ ngữ (chuyển động lắc đầu biểu thị phủ định). Việc triển khai các mô hình thị giác 3D-CNN trực tiếp trên luồng ảnh RGB đòi hỏi chi phí tính toán lớn và dễ bị ảnh hưởng bởi phông nền phức tạp, khó đáp ứng yêu cầu chạy thời gian thực trên máy tính cá nhân.
+
+Xuất phát từ nhu cầu thực tiễn và khoảng trống kỹ thuật nêu trên, đề tài ``\TenDeTaiThuong'' được thực hiện nhằm xây dựng một quy trình nhận diện dựa trên khung xương gọn nhẹ, tách bạch hợp lý giữa cử chỉ tĩnh và cử chỉ động (kèm nhận diện lắc đầu phủ định) để đạt độ ổn định và tốc độ cao.
+
+\section*{2. Mục tiêu nghiên cứu}
+\addcontentsline{toc}{section}{2. Mục tiêu nghiên cứu}
+Khóa luận tốt nghiệp~(KLTN) hướng đến các mục tiêu cụ thể sau:
+\begin{itemize}
+    \item Thiết kế bộ từ vựng và cấu trúc dữ liệu VSL cốt lõi theo các lĩnh vực giao tiếp phổ biến trong đời sống, kèm lớp nền không cử chỉ~(\texttt{no\_gesture}).
+    \item Xây dựng bộ trích xuất đặc trưng khung xương bất biến vị trí và khoảng cách cho hai nhánh: nhánh tĩnh (chuẩn hóa hình dáng hai bàn tay~$128$~chiều) và nhánh động (kết hợp hình dáng hai bàn tay, vị trí cổ tay, khuỷu tay và hướng đầu~$152$~chiều).
+    \item Huấn luyện mô hình phân loại nhẹ cho cử chỉ tĩnh (Mạng nơ-ron đa tầng --- MLP kết hợp bộ giải mã 2 tầng sử dụng Trung bình trượt hàm mũ --- EMA và cơ chế chốt một lần mỗi phiên) và kiến trúc 2 nhánh cho cử chỉ động gồm nhánh cử chỉ tay~($146$~chiều, Mạng tích chập một chiều --- 1D-CNN kết hợp Bộ nhớ cổng hồi quy --- GRU) và nhánh phát hiện lắc đầu~($12$~chiều gồm hướng và vận tốc đầu) để xử lý phủ định VSL.
+    \item Đánh giá định lượng độ chính xác, tốc độ khung hình trên giây~(FPS) và phân tích các trường hợp nhầm lẫn thực tế khi vận hành trực tiếp qua webcam.
+\end{itemize}
+
+\section*{3. Đối tượng và phạm vi nghiên cứu}
+\addcontentsline{toc}{section}{3. Đối tượng và phạm vi nghiên cứu}
+\begin{itemize}
+    \item \textbf{Đối tượng nghiên cứu:} Chuỗi khung hình từ camera RGB thông thường chứa ký hiệu VSL tĩnh và động (một tay, hai tay và chuyển động lắc đầu phủ định), cùng các mô hình học máy và học sâu trên dữ liệu tọa độ khớp khung xương.
+    \item \textbf{Phạm vi nghiên cứu:} Tập trung vào tập từ vựng VSL phổ biến tự thu thập trong điều kiện ánh sáng và phông nền phòng làm việc thông thường; đánh giá hiệu năng nhận diện theo từng cử chỉ đơn lẻ và chuỗi cử chỉ liên tiếp thời gian thực trên bộ xử lý trung tâm~(CPU) máy tính cá nhân.
+\end{itemize}
+
+\section*{4. Phương pháp nghiên cứu}
+\addcontentsline{toc}{section}{4. Phương pháp nghiên cứu}
+\begin{itemize}
+    \item \textbf{Nghiên cứu lý thuyết:} Khảo sát tài liệu khoa học về SLR, phương pháp trích xuất mốc giải phẫu MediaPipe, chuẩn hóa hình học, kiến trúc phân loại chuỗi thời gian và cơ chế lọc quyết định trực tuyến.
+    \item \textbf{Xây dựng thực nghiệm:} Tự thiết kế công cụ thu thập dữ liệu theo khung hình (nhánh tĩnh) và theo đoạn~$45$~khung hình (nhánh động), áp dụng tăng cường dữ liệu chuỗi và huấn luyện mô hình đánh giá trên tập kiểm chứng tách biệt.
+    \item \textbf{Kiểm thử và cải tiến lặp:} Thử nghiệm trực tiếp qua webcam để phát hiện lỗi (như lệch tọa độ theo vị trí tay, báo nhầm dáng tay lạ, sụt giảm~FPS hoặc kích hoạt nhầm pha chuyển tiếp) và hiệu chỉnh thuật toán tiền xử lý/hậu xử lý.
+\end{itemize}
+
+\section*{5. Những đóng góp của khóa luận tốt nghiệp}
+\addcontentsline{toc}{section}{5. Những đóng góp của khóa luận tốt nghiệp}
+\begin{itemize}
+    \item Xây dựng bộ dữ liệu khung xương VSL cho cả cử chỉ tĩnh ($128$~chiều) và cử chỉ động ($152$~chiều, độ dài~$45$~khung hình) kèm lớp âm tính~\texttt{no\_gesture}, có thể tái lập và mở rộng.
+    \item Thiết kế bộ giải mã trực tuyến 2 tầng với hàng đợi làm mượt~EMA và cơ chế chốt một lần (chốt sớm hoặc chốt muộn khi kết thúc phiên) nhằm chống nhấp nháy và chống lặp lệnh khi chạy thực tế.
+    \item Đề xuất kiến trúc 2 nhánh tách bạch giữa cử chỉ tay~($146$~chiều) và phát hiện lắc đầu~($12$~chiều) để xử lý đồng thời hai kiểu phủ định VSL: giữ nguyên dáng tay kèm lắc đầu (\textit{không muốn}) và dáng tay riêng bắt buộc kèm lắc đầu (\textit{không hiểu}), cùng phủ định đơn lẻ (\textit{không}).
+\end{itemize}
+
+\section*{6. Cấu trúc của khóa luận tốt nghiệp}
+\addcontentsline{toc}{section}{6. Cấu trúc của khóa luận tốt nghiệp}
+Ngoài phần Mở đầu, Kết luận và Tài liệu tham khảo, nội dung chính của khóa luận được trình bày trong 3~chương:
+\begin{itemize}
+    \item \textbf{Chương~1. Cơ sở lý thuyết:} Tổng quan bài toán nhận diện ngôn ngữ ký hiệu, các công trình liên quan và nền tảng lý thuyết về MediaPipe, MLP, 1D-CNN, GRU cùng các kỹ thuật xử lý trực tuyến.
+    \item \textbf{Chương~2. Xây dựng hệ thống và dữ liệu:} Trình bày kiến trúc tổng thể, thiết kế bộ dữ liệu VSL theo lĩnh vực, chuẩn hóa đặc trưng hình học~$128$~chiều và~$152$~chiều, kiến trúc 2 nhánh cho cử chỉ động và cơ chế hậu xử lý thời gian thực.
+    \item \textbf{Chương~3. Thực nghiệm và đánh giá:} Mô tả môi trường thử nghiệm, kết quả huấn luyện và kiểm thử trực tuyến theo các độ đo định lượng, phân tích lỗi và thảo luận hướng cải tiến.
+\end{itemize}
